@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10213d">
+  <meta name="description" content="PHBankHub educational Philippine bank directory and dashboard prototype.">
+  <title>PHBankHub | School Project</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="PHBankHub home">
+      <span class="brand-mark">PH</span><span>PHBank<span class="brand-light">Hub</span></span>
+    </a>
+    <button class="icon-button" id="privacyToggle" aria-label="Hide balances" title="Hide/show demo balances">◉</button>
+  </header>
+
+  <main id="app" class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">EDUCATIONAL PROTOTYPE</p>
+        <h1>Good day!</h1>
+        <p class="muted">Your Philippine banking directory, in one place.</p>
+      </div>
+      <div class="hero-chip">₱ <span>DEMO</span></div>
+    </section>
+
+    <section class="notice" role="note">
+      <strong>School project only.</strong> All balances and transactions are fictional. PHBankHub is not a bank and does not connect to financial institutions.
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">OVERVIEW</p><h2>Demo dashboard</h2></div>
+      <span class="tiny-label">SAMPLE DATA</span>
+    </section>
+
+    <section class="balance-grid" aria-label="Sample balances">
+      <article class="balance-card primary">
+        <div class="card-top"><span>Sample total balance</span><span>•••</span></div>
+        <p class="balance" data-balance="₱ 48,250.00">₱ 48,250.00</p>
+        <p class="card-foot">Fictional amount · Not a real account</p>
+      </article>
+      <article class="balance-card">
+        <div class="card-top"><span>Sample accounts</span><span>▣</span></div>
+        <p class="balance">03</p>
+        <p class="card-foot">Illustrative only</p>
+      </article>
+    </section>
+
+    <section class="quick-actions">
+      <button class="action" data-go="banks"><span class="action-icon">⌕</span><span>Find a bank</span></button>
+      <button class="action" data-go="favorites"><span class="action-icon">♡</span><span>Favorites</span></button>
+      <button class="action" data-go="activity"><span class="action-icon">↗</span><span>Activity</span></button>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">DIRECTORY</p><h2>Featured banks</h2></div>
+      <button class="text-button" data-go="banks">View all</button>
+    </section>
+    <div id="featuredBanks" class="bank-list"></div>
+
+    <section class="section-heading activity-heading">
+      <div><p class="eyebrow">RECENT</p><h2>Sample activity</h2></div>
+      <button class="text-button" data-go="activity">See all</button>
+    </section>
+    <div id="recentActivity" class="activity-list"></div>
+  </main>
+
+  <main id="banksPage" class="container page hidden">
+    <section class="page-intro"><p class="eyebrow">PHILIPPINE BANK DIRECTORY</p><h1>Explore banks</h1><p class="muted">Search the starter directory. Confirm current legal names and regulatory classifications with BSP before formal submission.</p></section>
+    <label class="search-box"><span>⌕</span><input id="bankSearch" type="search" placeholder="Search bank name..." autocomplete="off"></label>
+    <div id="categoryFilters" class="filters"></div>
+    <p class="result-count" id="resultCount"></p>
+    <div id="bankResults" class="bank-list"></div>
+  </main>
+
+  <main id="favoritesPage" class="container page hidden">
+    <section class="page-intro"><p class="eyebrow">SAVED DIRECTORY ITEMS</p><h1>Favorite banks</h1><p class="muted">Favorites are saved on this device only.</p></section>
+    <div id="favoriteResults" class="bank-list"></div>
+  </main>
+
+  <main id="activityPage" class="container page hidden">
+    <section class="page-intro"><p class="eyebrow">DEMO RECORDS</p><h1>Activity</h1><p class="muted">These entries are fictional examples for interface demonstration.</p></section>
+    <div id="allActivity" class="activity-list"></div>
+  </main>
+
+  <main id="profilePage" class="container page hidden">
+    <section class="page-intro"><p class="eyebrow">PROJECT INFORMATION</p><h1>About PHBankHub</h1></section>
+    <article class="info-card">
+      <h2>Project overview</h2>
+      <p>PHBankHub is a student-built, front-end prototype that demonstrates how a Philippine bank directory and sample financial dashboard could be organized in a mobile-friendly interface.</p>
+      <h3>Project objectives</h3>
+      <ul>
+        <li>Present a searchable directory of selected Philippine banks.</li>
+        <li>Demonstrate responsive web design and Progressive Web App features.</li>
+        <li>Show sample dashboard cards and fictional activity records.</li>
+        <li>Demonstrate client-side favorites using browser storage.</li>
+      </ul>
+      <h3>Privacy and safety</h3>
+      <p>This prototype does not ask for or store bank credentials, PINs, passwords, card details, or OTPs. It does not initiate payments or connect to bank systems.</p>
+      <h3>Data status</h3>
+      <p>The included bank list is a starter sample, not a complete or certified BSP registry. Check the official BSP website for current supervised-institution lists and classification.</p>
+      <h3>Technology</h3>
+      <p>HTML · CSS · JavaScript · LocalStorage · Web App Manifest · Service Worker</p>
+      <p class="version-tag">PHBankHub · College IT Project · Version 1.0</p>
+    </article>
+  </main>
+
+  <main id="detailPage" class="container page hidden">
+    <button class="back-button" id="backToBanks">← Back to directory</button>
+    <div id="bankDetail"></div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-page="banks"><span>▦</span>Banks</button>
+    <button class="nav-item" data-page="activity"><span>↗</span>Activity</button>
+    <button class="nav-item" data-page="profile"><span>◎</span>About</button>
+  </nav>
+  <footer class="site-footer">PHBankHub is an independent educational prototype · Not affiliated with BSP or any bank.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
